@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Wahyu Ramadhan, S.Tr.T. — Portofolio Profesional</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 antialiased selection:bg-slate-900 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Banner Status MWR Aktif -->
+    <div id="admin-banner" class="hidden bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-semibold">Mode Kelola Konten (MWR) Aktif • Sinkron Apps Script</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="scrollToAdminPanel()" class="px-2.5 py-1 rounded bg-white text-slate-900 font-semibold hover:bg-slate-100 transition">
+                    Panel Kelola
+                </button>
+                <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+                    Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Minimalis & Profesional -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#about" class="font-heading font-bold text-slate-900 text-base tracking-tight truncate">
+                <span id="nav-brand-name">M. Wahyu Ramadhan</span>
+            </a>
+
+            <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-[13px] font-medium text-slate-600">
+                <a href="#experience" class="hover:text-slate-900 transition">Experience</a>
+                <a href="#projects" class="hover:text-slate-900 transition">Projects</a>
+                <a href="#skills" class="hover:text-slate-900 transition">Skills</a>
+                <a href="#education" class="hover:text-slate-900 transition">Education</a>
+                <a href="#certifications" class="hover:text-slate-900 transition">Certifications</a>
+                <a href="#contact" class="hover:text-slate-900 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="btn-admin-toggle" onclick="handleAdminButtonClick()" title="Kelola Konten (MWR)" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                    <span id="admin-btn-icon" class="font-heading font-extrabold tracking-wider">MWR</span>
+                    <span id="admin-btn-text" class="hidden"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigasi mobile ringkas -->
+        <div class="md:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-4 overflow-x-auto no-scrollbar text-xs font-medium text-slate-600">
+            <a href="#about" class="whitespace-nowrap hover:text-slate-900">About</a>
+            <a href="#experience" class="whitespace-nowrap hover:text-slate-900">Experience</a>
+            <a href="#projects" class="whitespace-nowrap hover:text-slate-900">Projects</a>
+            <a href="#skills" class="whitespace-nowrap hover:text-slate-900">Skills</a>
+            <a href="#education" class="whitespace-nowrap hover:text-slate-900">Education</a>
+            <a href="#certifications" class="whitespace-nowrap hover:text-slate-900">Certifications</a>
+            <a href="#publications" class="whitespace-nowrap hover:text-slate-900">Publications</a>
+            <a href="#contact" class="whitespace-nowrap hover:text-slate-900">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== PANEL KELOLA KONTEN (MWR) ==================== -->
+    <section id="admin-dashboard" class="hidden bg-white border-b border-slate-200 py-8 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">MWR Content Manager</p>
+                    <h2 class="font-heading text-xl font-bold text-slate-900 mt-0.5">Kelola Isi Portofolio</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportDataJSON()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                        <i class="fa-solid fa-download mr-1"></i> Export JSON
+                    </button>
+                    <label class="cursor-pointer px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                        <i class="fa-solid fa-upload mr-1"></i> Import JSON
+                        <input type="file" accept=".json,application/json" onchange="importDataJSON(event)" class="hidden">
+                    </label>
+                    <button onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+                        Reset
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">
+                    Item Bagian
+                </button>
+                <button onclick="switchAdminTab('about')" id="tab-btn-about" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Profil & CV
+                </button>
+            </div>
+
+            <!-- Tab Item -->
+            <div id="admin-tab-sections" class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 border border-slate-200 rounded-xl p-5 bg-slate-50/50 h-fit">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 id="form-item-title" class="font-heading font-bold text-sm text-slate-900">Tambah Item Baru</h3>
+                        <button id="btn-cancel-edit" onclick="cancelEditItem()" class="hidden text-xs font-semibold text-rose-600 hover:underline">Batal</button>
+                    </div>
+
+                    <form id="portfolio-form" onsubmit="handleSaveSectionItem(event)" class="space-y-3.5">
+                        <input type="hidden" id="item-id">
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Bagian</label>
+                            <select id="item-section" onchange="updateFormPlaceholders()" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none">
+                                <option value="skills">Skills</option>
+                                <option value="experience">Experience</option>
+                                <option value="projects" selected>Projects</option>
+                                <option value="organization">Organization</option>
+                                <option value="achievements">Achievements</option>
+                                <option value="education">Education</option>
+                                <option value="certifications">Certifications</option>
+                                <option value="publications">Publications</option>
+                                <option value="contact">Contact</option>
+                                <option value="accounts">Accounts</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul</label>
+                            <input type="text" id="item-title" required placeholder="Judul peran, proyek, atau keahlian" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:border-slate-900 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Institusi / Peran</label>
+                                <input type="text" id="item-subtitle" placeholder="Perusahaan / Kampus / Stack" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:border-slate-900 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Periode / Label</label>
+                                <input type="text" id="item-period" placeholder="2025 – 2026" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:border-slate-900 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-700">Lampiran</span>
+                                <select id="item-media-type" class="text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 text-slate-700">
+                                    <option value="none">Tidak ada</option>
+                                    <option value="photo" selected>Foto</option>
+                                    <option value="document">Dokumen / PDF</option>
+                                </select>
+                            </div>
+                            <input type="file" id="item-file-input" accept="image/*,.pdf,application/pdf" onchange="handleItemFileUpload(event)" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:font-semibold file:bg-slate-900 file:text-white cursor-pointer">
+                            <input type="text" id="item-media-url" placeholder="Atau tempel URL foto / dokumen" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs">
+                            <p id="file-upload-feedback" class="hidden text-[11px] font-medium text-emerald-700"></p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Eksternal (Opsional)</label>
+                            <input type="text" id="item-external-link" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:border-slate-900 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Ringkasan / Deskripsi</label>
+                            <textarea id="item-description" rows="3" required placeholder="Jelaskan tanggung jawab, pendekatan teknis, dan hasil yang dicapai..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="btn-submit-item" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition">
+                            Simpan Item
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 border border-slate-200 rounded-xl p-5 bg-white">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-heading font-bold text-sm text-slate-900">Daftar Item</h3>
+                        <select id="admin-filter-section" onchange="renderAdminItemsList()" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">
+                            <option value="all">Semua Bagian</option>
+                            <option value="skills">Skills</option>
+                            <option value="experience">Experience</option>
+                            <option value="projects">Projects</option>
+                            <option value="organization">Organization</option>
+                            <option value="achievements">Achievements</option>
+                            <option value="education">Education</option>
+                            <option value="certifications">Certifications</option>
+                            <option value="publications">Publications</option>
+                            <option value="contact">Contact</option>
+                            <option value="accounts">Accounts</option>
+                        </select>
+                    </div>
+                    <div id="admin-items-list" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- Tab Profil & CV -->
+            <div id="admin-tab-about" class="hidden mt-6 border border-slate-200 rounded-xl p-5 sm:p-6 bg-slate-50/50 max-w-3xl">
+                <h3 class="font-heading font-bold text-base text-slate-900 mb-4">Edit Profil Utama & CV</h3>
+                <form onsubmit="handleSaveAboutProfile(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama di Header</label>
+                            <input type="text" id="about-brand" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap & Gelar</label>
+                            <input type="text" id="about-name" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Posisi / Spesialisasi</label>
+                            <input type="text" id="about-role" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi</label>
+                            <input type="text" id="about-location" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Ringkasan Profil</label>
+                        <textarea id="about-bio" rows="3" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Profil (Potret / Pasfoto)</label>
+                            <input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="block w-full text-[11px] text-slate-600 mb-1.5">
+                            <input type="text" id="about-avatar" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Dokumen CV (PDF / URL)</label>
+                            <input type="file" accept=".pdf,application/pdf" onchange="handleMainCvUpload(event)" class="block w-full text-[11px] text-slate-600 mb-1.5">
+                            <input type="text" id="about-cv-url" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                        </div>
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                        Simpan Profil
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTEN UTAMA PORTOFOLIO KERJA ==================== -->
+    <main class="flex-grow">
+
+        <!-- HERO / ABOUT -->
+        <section id="about" class="bg-white border-b border-slate-200/80 py-12 sm:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col-reverse md:flex-row md:items-center justify-between gap-8 md:gap-12">
+                    <div class="max-w-2xl">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2">
+                            <span id="hero-location">Batam, Indonesia</span>
+                        </p>
+                        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                            <span id="hero-name">Muhammad Wahyu Ramadhan, S.Tr.T.</span>
+                        </h1>
+                        <p id="hero-role" class="mt-1.5 text-base sm:text-lg font-semibold text-slate-700">
+                            Mechatronics & Automation Engineer
+                        </p>
+                        <p id="hero-bio" class="mt-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            Lulusan Terapan Teknik Mekatronika dengan latar belakang praktik di bidang manajemen fasilitas & keselamatan kerja, sistem kendali otomasi, serta pengembangan aplikasi web ringan. Terbiasa bekerja terstruktur, membaca gambar/skematik teknis, dan menyusun dokumentasi yang rapi.
+                        </p>
+
+                        <div class="mt-6 flex flex-wrap items-center gap-3">
+                            <a href="#projects" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+                                Lihat Proyek
+                            </a>
+                            <button onclick="openFeaturedDocument()" class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2">
+                                <i class="fa-regular fa-file-pdf text-blue-700"></i> Lihat CV
+                            </button>
+                            <a href="#contact" class="px-4 py-2.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-medium transition">
+                                Kontak →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Foto Profil Proporsi Potret Tegak (Pasfoto) -->
+                    <div class="flex-shrink-0 self-center md:self-auto">
+                        <button onclick="openProfilePhotoLightbox()" title="Perbesar foto profil" class="group relative block w-44 sm:w-52 aspect-[3/4] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs">
+                            <img id="hero-avatar" src=""
+                                 alt="Foto Profil Muhammad Wahyu Ramadhan"
+                                 onerror="this.src='https://placehold.co/360x480/f1f5f9/334155?text=Foto+Profil'"
+                                 class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BODY PORTOFOLIO -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-14">
+
+            <!-- EXPERIENCE -->
+            <section id="experience" class="scroll-mt-24">
+                <div class="pb-3 border-b border-slate-200 mb-6 flex items-baseline justify-between">
+                    <h2 class="font-heading text-xl font-bold text-slate-900">Experience</h2>
+                    <span class="text-xs text-slate-400">Pengalaman Kerja & Magang</span>
+                </div>
+                <div id="grid-experience" class="space-y-4"></div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects" class="scroll-mt-24">
+                <div class="pb-3 border-b border-slate-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-slate-900">Projects</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Klik item untuk membuka foto atau dokumen terkait.</p>
+                    </div>
+                    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-medium self-start">
+                        <button onclick="setProjectFilter('all')" id="proj-filter-all" class="px-3 py-1 rounded-md bg-slate-900 text-white">Semua</button>
+                        <button onclick="setProjectFilter('photo')" id="proj-filter-photo" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900">Foto</button>
+                        <button onclick="setProjectFilter('document')" id="proj-filter-document" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900">Dokumen</button>
+                    </div>
+                </div>
+                <div id="grid-projects" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </section>
+
+            <!-- SKILLS -->
+            <section id="skills" class="scroll-mt-24">
+                <div class="pb-3 border-b border-slate-200 mb-6 flex items-baseline justify-between">
+                    <h2 class="font-heading text-xl font-bold text-slate-900">Skills</h2>
+                    <span class="text-xs text-slate-400">Kompetensi Utama</span>
+                </div>
+                <div id="grid-skills" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- EDUCATION -->
+            <section id="education" class="scroll-mt-24">
+                <div class="pb-3 border-b border-slate-200 mb-6 flex items-baseline justify-between">
+                    <h2 class="font-heading text-xl font-bold text-slate-900">Education</h2>
+                    <span class="text-xs text-slate-400">Pendidikan Formal</span>
+                </div>
+                <div id="grid-education" class="space-y-4"></div>
+            </section>
+
+            <!-- CERTIFICATIONS -->
+            <section id="certifications" class="scroll-mt-24">
+                <div class="pb-3 border-b border-slate-200 mb-6 flex items-baseline justify-between">
+                    <h2 class="font-heading text-xl font-bold text-slate-900">Certifications</h2>
+                    <span class="text-xs text-slate-400">Sertifikasi & Pelatihan</span>
+                </div>
+                <div id="grid-certifications" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ORGANIZATION & ACHIEVEMENTS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <section id="organization" class="scroll-mt-24">
+                    <div class="pb-3 border-b border-slate-200 mb-5">
+                        <h2 class="font-heading text-lg font-bold text-slate-900">Organization</h2>
+                    </div>
+                    <div id="grid-organization" class="space-y-3.5"></div>
+                </section>
+
+                <section id="achievements" class="scroll-mt-24">
+                    <div class="pb-3 border-b border-slate-200 mb-5">
+                        <h2 class="font-heading text-lg font-bold text-slate-900">Achievements</h2>
+                    </div>
+                    <div id="grid-achievements" class="space-y-3.5"></div>
+                </section>
+            </div>
+
+            <!-- PUBLICATIONS -->
+            <section id="publications" class="scroll-mt-24">
+                <div class="pb-3 border-b border-slate-200 mb-6 flex items-baseline justify-between">
+                    <h2 class="font-heading text-xl font-bold text-slate-900">Publications</h2>
+                    <span class="text-xs text-slate-400">Riset & Artikel</span>
+                </div>
+                <div id="grid-publications" class="space-y-4"></div>
+            </section>
+
+            <!-- CONTACT & ACCOUNTS -->
+            <section id="contact" class="scroll-mt-24 pt-2">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Contact</p>
+                        <h2 class="font-heading text-xl font-bold text-slate-900 mt-1">Informasi Kontak</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Terbuka untuk peluang kerja penuh waktu, proyek teknis, dan kolaborasi.</p>
+                        <div id="grid-contact" class="mt-5 space-y-2.5"></div>
+                    </div>
+
+                    <div id="accounts" class="scroll-mt-24">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Accounts</p>
+                        <h3 class="font-heading text-lg font-bold text-slate-900 mt-1">Tautan Profil</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Repositori kode, jejaring profesional, dan arsip publikasi.</p>
+                        <div id="grid-accounts" class="mt-5 space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Bersih -->
+    <footer class="border-t border-slate-200 bg-white py-6 text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>&copy; <span id="footer-year">2026</span> <span id="footer-name" class="font-medium text-slate-700">Muhammad Wahyu Ramadhan, S.Tr.T.</span></p>
+            <div class="flex items-center gap-4">
+                <a href="#about" class="hover:text-slate-900">Ke atas</a>
+                <button onclick="handleAdminButtonClick()" class="hover:text-slate-900 font-semibold">MWR</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login MWR -->
+    <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-slate-200 shadow-xl animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-heading font-extrabold text-sm tracking-wider text-slate-900">MWR ACCESS</span>
+                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sandi Akun Admin</label>
+                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:border-slate-900 focus:outline-none">
+                    <p id="login-error-msg" class="hidden text-xs text-rose-600 mt-1.5 leading-snug"></p>
+                    <p id="login-lockout-msg" class="hidden text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2"></p>
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+                    <button type="submit" id="btn-login-submit" class="flex-1 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed">Masuk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pratinjau Foto & Dokumen -->
+    <div id="modal-viewer" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-3 sm:p-6">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 shadow-2xl animate-fade-in">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <span id="viewer-badge" class="text-[11px] font-bold uppercase tracking-wider text-blue-700 block">Pratinjau</span>
+                    <h3 id="viewer-title" class="font-heading font-bold text-base text-slate-900 truncate">Judul</h3>
+                </div>
+                <button onclick="closeViewerModal()" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto bg-slate-50">
+                <div id="viewer-photo-container" class="hidden bg-slate-950 flex items-center justify-center p-4 min-h-[260px] sm:min-h-[380px]">
+                    <img id="viewer-image" src="" alt="Pratinjau" class="max-h-[56vh] w-auto object-contain rounded-lg">
+                </div>
+
+                <div id="viewer-doc-container" class="hidden flex-col">
+                    <div id="viewer-iframe-wrapper" class="w-full h-[52vh] bg-white">
+                        <iframe id="viewer-iframe" src="" class="w-full h-full border-0" title="Dokumen"></iframe>
+                    </div>
+                    <div id="viewer-doc-fallback" class="hidden p-10 text-center bg-white">
+                        <p id="viewer-doc-fallback-title" class="font-heading font-bold text-base text-slate-900"></p>
+                        <p class="text-xs text-slate-500 mt-1">Buka file secara langsung melalui tombol di bawah.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 bg-white border-t border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-2.5">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span id="viewer-subtitle-wrap" class="font-semibold text-slate-700"><span id="viewer-subtitle"></span></span>
+                            <span id="viewer-period-wrap"><span id="viewer-period"></span></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a id="viewer-ext-btn" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold">
+                                Tautan
+                            </a>
+                            <a id="viewer-download-btn" href="#" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 font-semibold">
+                                <span id="viewer-action-label">Buka File</span>
+                            </a>
+                        </div>
+                    </div>
+                    <p id="viewer-description" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw2WVx3V1FyLtrH3ZzsimTtMNRoTSDIdwthiWawPsWk9FBoJOvc5N1XiyHO4_q53SD0/exec';
+        const STORAGE_KEY_ABOUT = 'portofolio_clean_about_v2';
+        const STORAGE_KEY_ITEMS = 'portofolio_clean_items_v1';
+        const STORAGE_KEY_ACCOUNTS = 'portofolio_clean_admin_accounts_v1';
+        const STORAGE_KEY_AUTH_STATE = 'portofolio_mwr_auth_state_v1';
+
+        const MAX_LOGIN_ATTEMPTS = 3;
+        const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 menit
+
+        // Fallback kredensial sesuai sheet "akun admin" (baris 5: admin151 Non-Aktif, baris 6: wahyu151 Aktif)
+        const DEFAULT_ADMIN_ACCOUNTS = [
+            { sandi: 'admin151', status: 'Non-Aktif' },
+            { sandi: 'wahyu151', status: 'Aktif' }
+        ];
+
+        const SECTION_LABELS = {
+            skills: 'Skills',
+            experience: 'Experience',
+            projects: 'Projects',
+            organization: 'Organization',
+            achievements: 'Achievements',
+            education: 'Education',
+            certifications: 'Certifications',
+            publications: 'Publications',
+            contact: 'Contact',
+            accounts: 'Accounts'
+        };
+
+        function createFormalPortraitDataUrl() {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+                    <defs>
+                        <linearGradient id="redBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#c62828"/>
+                            <stop offset="100%" stop-color="#991b1b"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="360" height="480" fill="url(#redBg)"/>
+                    <rect x="152" y="218" width="56" height="72" rx="18" fill="#f1c7ad"/>
+                    <path d="M152 246 Q180 264 208 246 L208 275 L152 275 Z" fill="#d9a588" opacity="0.55"/>
+                    <path d="M32 480 C36 365, 86 302, 148 286 L212 286 C274 302, 324 365, 328 480 Z" fill="#ffffff"/>
+                    <path d="M148 286 L180 338 L212 286" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                    <polygon points="148,284 176,302 162,332 138,304" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                    <polygon points="212,284 184,302 198,332 222,304" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                    <polygon points="168,302 192,302 187,322 173,322" fill="#1e293b"/>
+                    <polygon points="173,322 187,322 193,480 167,480" fill="#0f172a"/>
+                    <ellipse cx="111" cy="166" rx="11" ry="22" fill="#e8b89b"/>
+                    <ellipse cx="249" cy="166" rx="11" ry="22" fill="#e8b89b"/>
+                    <path d="M116 146 C116 94, 144 70, 180 70 C216 70, 244 94, 244 146 C244 196, 214 234, 180 236 C146 234, 116 196, 116 146 Z" fill="#f5ccb3"/>
+                    <path d="M134 134 Q150 127 166 133" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M194 133 Q210 127 226 134" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="150" cy="148" rx="9" ry="5.5" fill="#ffffff"/>
+                    <circle cx="150" cy="148" r="4.5" fill="#0f172a"/>
+                    <circle cx="151.5" cy="146.5" r="1.4" fill="#ffffff"/>
+                    <ellipse cx="210" cy="148" rx="9" ry="5.5" fill="#ffffff"/>
+                    <circle cx="210" cy="148" r="4.5" fill="#0f172a"/>
+                    <circle cx="211.5" cy="146.5" r="1.4" fill="#ffffff"/>
+                    <path d="M180 144 L177 172 Q180 176 185 174" fill="none" stroke="#cf9a7d" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M164 196 Q180 205 196 196" fill="none" stroke="#9f6752" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M112 148 C108 92, 134 52, 182 52 C232 52, 254 92, 248 148 C243 122, 232 102, 214 96 C198 91, 186 104, 174 114 C162 102, 144 96, 130 112 C121 122, 116 134, 112 148 Z" fill="#111827"/>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function createCleanDocumentDataUrl(docCategory, docTitle, docSub, docBody) {
+            const html = `
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: Inter, Arial, sans-serif; padding: 36px; color: #0f172a; line-height: 1.65; max-width: 720px; margin: auto; }
+                        .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #1d4ed8; text-transform: uppercase; }
+                        h1 { margin: 8px 0 4px; font-size: 20px; }
+                        .sub { color: #475569; font-size: 13px; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+                        p { font-size: 14px; color: #334155; }
+                    </style>
+                </head>
+                <body>
+                    <div class="tag">${docCategory}</div>
+                    <h1>${docTitle}</h1>
+                    <p class="sub">${docSub}</p>
+                    <p>${docBody}</p>
+                </body>
+                </html>
+            `;
+            return 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+        }
+
+        const defaultAbout = {
+            brand: 'M. Wahyu Ramadhan',
+            name: 'Muhammad Wahyu Ramadhan, S.Tr.T.',
+            role: 'Mechatronics & Automation Engineer',
+            location: 'Batam, Indonesia',
+            bio: 'Lulusan Terapan Teknik Mekatronika dengan latar belakang praktik di bidang manajemen fasilitas & keselamatan kerja, sistem kendali otomasi, serta pengembangan aplikasi web ringan. Terbiasa bekerja terstruktur, membaca gambar/skematik teknis, dan menyusun dokumentasi yang rapi.',
+            avatar: createFormalPortraitDataUrl(),
+            cvUrl: createCleanDocumentDataUrl(
+                'Curriculum Vitae',
+                'Muhammad Wahyu Ramadhan, S.Tr.T.',
+                'Mechatronics & Automation Engineer • Batam, Indonesia',
+                'Ringkasan profil profesional, riwayat pengalaman industri, pendidikan Teknik Mekatronika di Politeknik Negeri Batam, keahlian teknis, serta proyek otomasi dan pengembangan web.'
+            )
+        };
+
+        const defaultItems = [
+            {
+                id: 'exp-1', section: 'experience',
+                title: 'Facility & Safety Management Intern',
+                subtitle: 'PT Epson Batam',
+                period: '2025 – 2026',
+                mediaType: 'none', mediaUrl: '', externalLink: '',
+                description: 'Melakukan inspeksi teknis kelistrikan, verifikasi pelabelan peralatan, pencatatan logbook operasional, serta dukungan pemenuhan standar keselamatan fasilitas.'
+            },
+            {
+                id: 'prj-1', section: 'projects',
+                title: 'Simulasi Wiring PLC Berbasis Unity VR',
+                subtitle: 'Mechatronics & VR Simulation',
+                period: '2026',
+                mediaType: 'photo',
+                mediaUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
+                externalLink: '',
+                description: 'Aplikasi simulasi pengkabelan interaktif pada trainer kit PLC menggunakan Unity untuk membantu pemahaman jalur I/O sebelum praktik perangkat keras.'
+            },
+            {
+                id: 'prj-2', section: 'projects',
+                title: 'Web Bukukas — Kas & Iuran Anggota',
+                subtitle: 'Google Apps Script & Google Sheets',
+                period: '2026',
+                mediaType: 'photo',
+                mediaUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+                externalLink: '',
+                description: 'Aplikasi web ringan dengan tampilan publik dan admin, filter status pembayaran, unggah bukti transfer, konfirmasi WhatsApp, serta sinkronisasi data cepat.'
+            },
+            {
+                id: 'sk-1', section: 'skills',
+                title: 'Industrial Control & Electrical',
+                subtitle: 'PLC, Wiring & Inspection',
+                period: 'Core',
+                mediaType: 'none', mediaUrl: '', externalLink: '',
+                description: 'Pembacaan diagram kelistrikan, pengujian komponen kendali, dan inspeksi keselamatan fasilitas.'
+            },
+            {
+                id: 'sk-2', section: 'skills',
+                title: 'Robotics & Machine Learning',
+                subtitle: 'MLP Classifier & Sensor Data',
+                period: 'Core',
+                mediaType: 'none', mediaUrl: '', externalLink: '',
+                description: 'Pengolahan data sensor dan klasifikasi pola menggunakan Multi-Layer Perceptron untuk aplikasi robotika cerdas.'
+            },
+            {
+                id: 'sk-3', section: 'skills',
+                title: 'Lightweight Web & Automation',
+                subtitle: 'HTML, JS, Apps Script, Git',
+                period: 'Practical',
+                mediaType: 'none', mediaUrl: '', externalLink: '',
+                description: 'Membangun antarmuka web responsif, otomasi spreadsheet, dan pengelolaan versi kode di GitHub.'
+            },
+            {
+                id: 'sk-4', section: 'skills',
+                title: '3D Simulation & Technical Docs',
+                subtitle: 'Unity VR & Reporting',
+                period: 'Practical',
+                mediaType: 'none', mediaUrl: '', externalLink: '',
+                description: 'Pembuatan lingkungan simulasi teknis serta penyusunan laporan inspeksi dan dokumentasi proyek.'
+            },
+            {
+                id: 'edu-1', section: 'education',
+                title: 'Sarjana Terapan (S.Tr.T.) Teknik Mekatronika',
+                subtitle: 'Politeknik Negeri Batam',
+                period: 'Lulus 2026',
+                mediaType: 'none', mediaUrl: '', externalLink: '',
+                description: 'Mempelajari sistem kendali, robotika, elektronika industri, pemrograman, dan integrasi sistem mekatronika.'
+            },
+            {
+                id: 'cert-1', section: 'certifications',
+                title: 'Pelatihan & Sertifikasi Teknis Industri',
+                subtitle: 'K3 Listrik & Otomasi',
+                period: '2025',
+                mediaType: 'document',
+                mediaUrl: createCleanDocumentDataUrl('Sertifikasi', 'Catatan Sertifikasi & Kompetensi Teknis', 'Bidang Mekatronika & Keselamatan Kerja', 'Arsip ringkasan sertifikat pelatihan dan kompetensi pendukung kerja di bidang otomasi serta keselamatan kerja.'),
+                externalLink: '',
+                description: 'Dokumentasi sertifikat pelatihan dan kompetensi pendukung kerja.'
+            },
+            {
+                id: 'pub-1', section: 'publications',
+                title: 'Multi-Layer Perceptron Classifier for Sensor Data Classification in Intelligent Robotics',
+                subtitle: 'Technology Sciences Insights Journal',
+                period: '2026',
+                mediaType: 'document',
+                mediaUrl: createCleanDocumentDataUrl('Publikasi Ilmiah', 'MLP Classifier for Sensor Data Classification in Intelligent Robotics', 'Technology Sciences Insights Journal', 'Kajian evaluasi model Multi-Layer Perceptron (MLP) untuk klasifikasi data sensor pada sistem robotika cerdas.'),
+                externalLink: '',
+                description: 'Karya tulis ilmiah mengenai penerapan klasifikasi MLP pada data sensor robotika.'
+            },
+            {
+                id: 'cnt-1', section: 'contact',
+                title: 'Email', subtitle: 'wahyu.ramadhan@example.com', period: '',
+                mediaType: 'none', mediaUrl: '', externalLink: 'mailto:wahyu.ramadhan@example.com', description: ''
+            },
+            {
+                id: 'cnt-2', section: 'contact',
+                title: 'Domisili', subtitle: 'Kota Batam, Kepulauan Riau', period: '',
+                mediaType: 'none', mediaUrl: '', externalLink: '', description: ''
+            },
+            {
+                id: 'acc-1', section: 'accounts',
+                title: 'GitHub', subtitle: 'github.com/username', period: '',
+                mediaType: 'none', mediaUrl: '', externalLink: 'https://github.com', description: ''
+            },
+            {
+                id: 'acc-2', section: 'accounts',
+                title: 'LinkedIn', subtitle: 'linkedin.com/in/username', period: '',
+                mediaType: 'none', mediaUrl: '', externalLink: 'https://linkedin.com', description: ''
+            }
+        ];
+
+        let aboutData = { ...defaultAbout };
+        let portfolioItems = [...defaultItems];
+        let adminAccounts = [...DEFAULT_ADMIN_ACCOUNTS];
+        let projectFilter = 'all';
+        let isAdminLoggedIn = false;
+        let lockoutIntervalId = null;
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            loadLocalCache();
+            renderAll();
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+            await syncFromAppsScript(false);
+        });
+
+        function loadLocalCache() {
+            try {
+                const a = localStorage.getItem(STORAGE_KEY_ABOUT);
+                const i = localStorage.getItem(STORAGE_KEY_ITEMS);
+                const acc = localStorage.getItem(STORAGE_KEY_ACCOUNTS);
+                aboutData = a ? JSON.parse(a) : { ...defaultAbout };
+                portfolioItems = i ? JSON.parse(i) : [...defaultItems];
+                adminAccounts = (acc && Array.isArray(JSON.parse(acc)) && JSON.parse(acc).length > 0)
+                    ? JSON.parse(acc)
+                    : [...DEFAULT_ADMIN_ACCOUNTS];
+            } catch {
+                aboutData = { ...defaultAbout };
+                portfolioItems = [...defaultItems];
+                adminAccounts = [...DEFAULT_ADMIN_ACCOUNTS];
+            }
+        }
+
+        function saveLocalCache() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ABOUT, JSON.stringify(aboutData));
+                localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(portfolioItems));
+                localStorage.setItem(STORAGE_KEY_ACCOUNTS, JSON.stringify(adminAccounts));
+            } catch {
+                // Abaikan jika kuota lokal penuh
+            }
+        }
+
+        async function syncFromAppsScript(showFeedback = false) {
+            if (!GAS_WEB_APP_URL) return;
+            try {
+                const res = await fetch(`${GAS_WEB_APP_URL}?action=getData&t=${Date.now()}`, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                if (data && data.ok) {
+                    if (data.about && typeof data.about === 'object' && data.about.name) {
+                        aboutData = { ...defaultAbout, ...data.about };
+                    }
+                    if (Array.isArray(data.items) && data.items.length > 0) {
+                        portfolioItems = data.items;
+                    }
+                    if (Array.isArray(data.adminAccounts) && data.adminAccounts.length > 0) {
+                        adminAccounts = data.adminAccounts;
+                    }
+                    saveLocalCache();
+                    renderAll();
+                    if (showFeedback) showToast('Data tersinkron dengan Google Apps Script.', 'success');
+                }
+            } catch (err) {
+                if (showFeedback) showToast('Gagal memuat dari Apps Script. Menampilkan cache lokal.', 'info');
+            }
+        }
+
+        async function saveAllToAppsScript() {
+            saveLocalCache();
+            if (!GAS_WEB_APP_URL) return;
+
+            try {
+                const res = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'saveAll',
+                        about: aboutData,
+                        items: portfolioItems
+                    })
+                });
+
+                const text = await res.text();
+                let parsed = null;
+                try { parsed = JSON.parse(text); } catch {}
+
+                if (parsed && parsed.ok === false) {
+                    showToast(parsed.error || 'Apps Script menolak penyimpanan.', 'error');
+                    return;
+                }
+                showToast('Tersimpan ke Google Apps Script.', 'success');
+            } catch (err) {
+                showToast('Tersimpan lokal; gagal mengirim ke Apps Script.', 'error');
+            }
+        }
+
+        // ==================== LOGIN & RATE LIMIT (3x GAGAL -> TUNGGU 5 MENIT) ====================
+        function getAuthState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_AUTH_STATE);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return {
+                    failedAttempts: Number(parsed?.failedAttempts) || 0,
+                    lockedUntil: Number(parsed?.lockedUntil) || 0
+                };
+            } catch {
+                return { failedAttempts: 0, lockedUntil: 0 };
+            }
+        }
+
+        function setAuthState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY_AUTH_STATE, JSON.stringify(state));
+            } catch {}
+        }
+
+        function formatRemainingTime(ms) {
+            const totalSec = Math.max(1, Math.ceil(ms / 1000));
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${mins} menit ${String(secs).padStart(2, '0')} detik`;
+        }
+
+        function updateLockoutUI() {
+            const state = getAuthState();
+            const now = Date.now();
+            const inputEl = document.getElementById('admin-password-input');
+            const submitEl = document.getElementById('btn-login-submit');
+            const lockMsgEl = document.getElementById('login-lockout-msg');
+
+            if (state.lockedUntil > now) {
+                const sisa = formatRemainingTime(state.lockedUntil - now);
+                inputEl.disabled = true;
+                submitEl.disabled = true;
+                lockMsgEl.textContent = `Terlalu banyak percobaan gagal (3x). Tunggu ${sisa} untuk mencoba ulang.`;
+                lockMsgEl.classList.remove('hidden');
+
+                if (!lockoutIntervalId) {
+                    lockoutIntervalId = setInterval(() => {
+                        const rem = getAuthState().lockedUntil - Date.now();
+                        if (rem <= 0) {
+                            clearInterval(lockoutIntervalId);
+                            lockoutIntervalId = null;
+                            setAuthState({ failedAttempts: 0, lockedUntil: 0 });
+                            updateLockoutUI();
+                            document.getElementById('login-error-msg').classList.add('hidden');
+                        } else {
+                            updateLockoutUI();
+                        }
+                    }, 1000);
+                }
+            } else {
+                if (state.lockedUntil > 0 && state.lockedUntil <= now) {
+                    setAuthState({ failedAttempts: 0, lockedUntil: 0 });
+                }
+                if (lockoutIntervalId) {
+                    clearInterval(lockoutIntervalId);
+                    lockoutIntervalId = null;
+                }
+                inputEl.disabled = false;
+                submitEl.disabled = false;
+                lockMsgEl.classList.add('hidden');
+                lockMsgEl.textContent = '';
+            }
+        }
+
+        function recordFailedAttempt(reasonMessage) {
+            const state = getAuthState();
+            const nextAttempts = state.failedAttempts + 1;
+            const errEl = document.getElementById('login-error-msg');
+
+            if (nextAttempts >= MAX_LOGIN_ATTEMPTS) {
+                const lockedUntil = Date.now() + LOCKOUT_DURATION_MS;
+                setAuthState({ failedAttempts: 0, lockedUntil });
+                errEl.classList.add('hidden');
+                updateLockoutUI();
+            } else {
+                setAuthState({ failedAttempts: nextAttempts, lockedUntil: 0 });
+                const sisaKesempatan = MAX_LOGIN_ATTEMPTS - nextAttempts;
+                errEl.textContent = `${reasonMessage} (Sisa percobaan: ${sisaKesempatan}x sebelum jeda 5 menit).`;
+                errEl.classList.remove('hidden');
+                updateLockoutUI();
+            }
+        }
+
+        async function verifyAdminPassword(e) {
+            e.preventDefault();
+            updateLockoutUI();
+            if (getAuthState().lockedUntil > Date.now()) return;
+
+            // Pastikan kredensial sheet "akun admin" sudah ditarik jika sempat kosong
+            if (!adminAccounts || adminAccounts.length === 0) {
+                await syncFromAppsScript(false);
+            }
+
+            const inputVal = document.getElementById('admin-password-input').value.trim();
+            const matched = (adminAccounts || []).find(acc => String(acc.sandi || '').trim() === inputVal);
+
+            if (matched) {
+                const statusNorm = String(matched.status || '').trim().toLowerCase();
+                if (statusNorm === 'aktif') {
+                    setAuthState({ failedAttempts: 0, lockedUntil: 0 });
+                    isAdminLoggedIn = true;
+                    closeLoginModal();
+                    document.getElementById('admin-banner').classList.remove('hidden');
+                    document.getElementById('admin-dashboard').classList.remove('hidden');
+                    document.getElementById('main-header').classList.replace('top-0', 'top-[33px]');
+                    document.getElementById('admin-btn-text').textContent = 'Panel';
+                    document.getElementById('admin-btn-text').classList.remove('hidden');
+                    renderAdminItemsList();
+                    scrollToAdminPanel();
+                    showToast('Login berhasil. Mode MWR aktif.', 'success');
+                } else {
+                    recordFailedAttempt('Akun admin ini berstatus Non-Aktif.');
+                }
+            } else {
+                recordFailedAttempt('Sandi tidak sesuai dengan data akun admin.');
+            }
+        }
+
+        function renderAll() {
+            renderAboutSection();
+            renderExperience();
+            renderProjects();
+            renderSkills();
+            renderEducation();
+            renderCertifications();
+            renderSimpleList('organization', 'grid-organization');
+            renderSimpleList('achievements', 'grid-achievements');
+            renderPublications();
+            renderContact();
+            renderAccounts();
+            renderAdminItemsList();
+        }
+
+        function renderAboutSection() {
+            document.getElementById('nav-brand-name').textContent = aboutData.brand;
+            document.getElementById('hero-name').textContent = aboutData.name;
+            document.getElementById('hero-role').textContent = aboutData.role;
+            document.getElementById('hero-location').textContent = aboutData.location;
+            document.getElementById('hero-bio').textContent = aboutData.bio;
+            document.getElementById('hero-avatar').src = aboutData.avatar;
+            document.getElementById('footer-name').textContent = aboutData.name;
+
+            document.getElementById('about-brand').value = aboutData.brand;
+            document.getElementById('about-name').value = aboutData.name;
+            document.getElementById('about-role').value = aboutData.role;
+            document.getElementById('about-location').value = aboutData.location;
+            document.getElementById('about-bio').value = aboutData.bio;
+            document.getElementById('about-avatar').value = aboutData.avatar;
+            document.getElementById('about-cv-url').value = aboutData.cvUrl || '';
+        }
+
+        function renderExperience() {
+            const el = document.getElementById('grid-experience');
+            const items = portfolioItems.filter(i => i.section === 'experience');
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400">Belum ada data pengalaman.</p>';
+
+            items.forEach(item => {
+                const hasMedia = item.mediaType !== 'none' && item.mediaUrl;
+                el.innerHTML += `
+                    <div class="bg-white border border-slate-200/90 rounded-xl p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-slate-900">${escapeHtml(item.title)}</h3>
+                                ${item.subtitle ? `<p class="text-xs sm:text-sm font-medium text-blue-700">${escapeHtml(item.subtitle)}</p>` : ''}
+                            </div>
+                            ${item.period ? `<span class="text-xs font-medium text-slate-500">${escapeHtml(item.period)}</span>` : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">${escapeHtml(item.description)}</p>
+                        ${hasMedia ? `<button onclick="openViewerModal('${item.id}')" class="mt-3 text-xs font-semibold text-blue-700 hover:underline">Lihat lampiran →</button>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function renderProjects() {
+            const el = document.getElementById('grid-projects');
+            let items = portfolioItems.filter(i => i.section === 'projects');
+            if (projectFilter !== 'all') items = items.filter(i => i.mediaType === projectFilter);
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400 col-span-full">Tidak ada proyek pada kategori ini.</p>';
+
+            items.forEach(item => {
+                const isPhoto = item.mediaType === 'photo' && item.mediaUrl;
+                const isDoc = item.mediaType === 'document' && item.mediaUrl;
+                const canOpen = isPhoto || isDoc;
+
+                const thumb = isPhoto
+                    ? `<div class="h-44 bg-slate-100 border-b border-slate-200/70 overflow-hidden">
+                        <img src="${escapeHtml(item.mediaUrl)}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/800x450/f1f5f9/475569?text=Project'" class="w-full h-full object-cover">
+                       </div>`
+                    : isDoc
+                        ? `<div class="h-32 bg-slate-50 border-b border-slate-200/70 px-5 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600"><i class="fa-regular fa-file-lines text-blue-700 mr-1.5"></i>Dokumen Proyek</span>
+                            <span class="text-xs font-semibold text-blue-700">Buka →</span>
+                           </div>`
+                        : '';
+
+                el.innerHTML += `
+                    <article ${canOpen ? `onclick="openViewerModal('${item.id}')"` : ''} class="bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl overflow-hidden flex flex-col justify-between transition ${canOpen ? 'cursor-pointer' : ''}">
+                        <div>
+                            ${thumb}
+                            <div class="p-5">
+                                <div class="flex items-center justify-between gap-2 text-xs text-slate-400 mb-1">
+                                    <span class="font-medium text-blue-700">${escapeHtml(item.subtitle || '')}</span>
+                                    <span>${escapeHtml(item.period || '')}</span>
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-slate-900">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.description)}</p>
+                            </div>
+                        </div>
+                        ${item.externalLink ? `
+                            <div class="px-5 py-3 border-t border-slate-100 text-xs">
+                                <a href="${escapeHtml(item.externalLink)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="font-medium text-slate-700 hover:text-blue-700">
+                                    Tautan eksternal <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
+                                </a>
+                            </div>` : ''}
+                    </article>
+                `;
+            });
+        }
+
+        function setProjectFilter(f) {
+            projectFilter = f;
+            ['all', 'photo', 'document'].forEach(k => {
+                const btn = document.getElementById(`proj-filter-${k}`);
+                btn.className = k === f
+                    ? 'px-3 py-1 rounded-md bg-slate-900 text-white'
+                    : 'px-3 py-1 rounded-md text-slate-600 hover:text-slate-900';
+            });
+            renderProjects();
+        }
+
+        function renderSkills() {
+            const el = document.getElementById('grid-skills');
+            const items = portfolioItems.filter(i => i.section === 'skills');
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400">Belum ada data keahlian.</p>';
+
+            items.forEach(item => {
+                el.innerHTML += `
+                    <div class="bg-white border border-slate-200/90 rounded-xl p-4">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-heading font-bold text-sm text-slate-900">${escapeHtml(item.title)}</h3>
+                            ${item.subtitle ? `<span class="text-xs font-medium text-blue-700">${escapeHtml(item.subtitle)}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(item.description)}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function renderEducation() {
+            const el = document.getElementById('grid-education');
+            const items = portfolioItems.filter(i => i.section === 'education');
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400">Belum ada data pendidikan.</p>';
+
+            items.forEach(item => {
+                el.innerHTML += `
+                    <div class="bg-white border border-slate-200/90 rounded-xl p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-slate-900">${escapeHtml(item.title)}</h3>
+                                ${item.subtitle ? `<p class="text-xs sm:text-sm font-medium text-blue-700">${escapeHtml(item.subtitle)}</p>` : ''}
+                            </div>
+                            ${item.period ? `<span class="text-xs font-medium text-slate-500">${escapeHtml(item.period)}</span>` : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.description)}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function renderCertifications() {
+            const el = document.getElementById('grid-certifications');
+            const items = portfolioItems.filter(i => i.section === 'certifications');
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400">Belum ada data sertifikasi.</p>';
+
+            items.forEach(item => {
+                const hasMedia = item.mediaType !== 'none' && item.mediaUrl;
+                el.innerHTML += `
+                    <div ${hasMedia ? `onclick="openViewerModal('${item.id}')"` : ''} class="bg-white border border-slate-200/90 rounded-xl p-4 ${hasMedia ? 'cursor-pointer hover:border-slate-300 transition' : ''}">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-heading font-bold text-sm text-slate-900">${escapeHtml(item.title)}</h3>
+                            ${item.period ? `<span class="text-xs text-slate-400">${escapeHtml(item.period)}</span>` : ''}
+                        </div>
+                        ${item.subtitle ? `<p class="text-xs font-medium text-blue-700 mt-0.5">${escapeHtml(item.subtitle)}</p>` : ''}
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(item.description)}</p>
+                        ${hasMedia ? `<span class="inline-block mt-2.5 text-xs font-semibold text-blue-700">Lihat sertifikat →</span>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function renderSimpleList(sectionKey, containerId) {
+            const el = document.getElementById(containerId);
+            const items = portfolioItems.filter(i => i.section === sectionKey);
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400">Belum ada data.</p>';
+
+            items.forEach(item => {
+                const hasMedia = item.mediaType !== 'none' && item.mediaUrl;
+                el.innerHTML += `
+                    <div ${hasMedia ? `onclick="openViewerModal('${item.id}')"` : ''} class="bg-white border border-slate-200/90 rounded-xl p-4 ${hasMedia ? 'cursor-pointer hover:border-slate-300 transition' : ''}">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-heading font-bold text-sm text-slate-900">${escapeHtml(item.title)}</h3>
+                            ${item.period ? `<span class="text-xs text-slate-400">${escapeHtml(item.period)}</span>` : ''}
+                        </div>
+                        ${item.subtitle ? `<p class="text-xs font-medium text-blue-700 mt-0.5">${escapeHtml(item.subtitle)}</p>` : ''}
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(item.description)}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function renderPublications() {
+            const el = document.getElementById('grid-publications');
+            const items = portfolioItems.filter(i => i.section === 'publications');
+            el.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400">Belum ada publikasi.</p>';
+
+            items.forEach(item => {
+                const hasMedia = item.mediaType !== 'none' && item.mediaUrl;
+                el.innerHTML += `
+                    <div ${hasMedia ? `onclick="openViewerModal('${item.id}')"` : ''} class="bg-white border border-slate-200/90 rounded-xl p-5 ${hasMedia ? 'cursor-pointer hover:border-slate-300 transition' : ''}">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                            <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900">${escapeHtml(item.title)}</h3>
+                            ${item.period ? `<span class="text-xs text-slate-400">${escapeHtml(item.period)}</span>` : ''}
+                        </div>
+                        ${item.subtitle ? `<p class="text-xs font-medium text-blue-700 mt-1">${escapeHtml(item.subtitle)}</p>` : ''}
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.description)}</p>
+                        ${hasMedia ? `<span class="inline-block mt-2.5 text-xs font-semibold text-blue-700">Baca ringkasan →</span>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function renderContact() {
+            const el = document.getElementById('grid-contact');
+            const items = portfolioItems.filter(i => i.section === 'contact');
+            el.innerHTML = '';
+            items.forEach(item => {
+                const val = escapeHtml(item.subtitle || item.description);
+                const content = item.externalLink
+                    ? `<a href="${escapeHtml(item.externalLink)}" ${item.externalLink.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="text-xs sm:text-sm font-semibold text-slate-900 hover:text-blue-700">${val}</a>`
+                    : `<span class="text-xs sm:text-sm font-semibold text-slate-900">${val}</span>`;
+
+                el.innerHTML += `
+                    <div class="py-2 border-b border-slate-100 last:border-0 flex items-center justify-between gap-3">
+                        <span class="text-xs text-slate-500">${escapeHtml(item.title)}</span>
+                        ${content}
+                    </div>
+                `;
+            });
+        }
+
+        function renderAccounts() {
+            const el = document.getElementById('grid-accounts');
+            const items = portfolioItems.filter(i => i.section === 'accounts');
+            el.innerHTML = '';
+            items.forEach(item => {
+                const href = item.externalLink || '#accounts';
+                el.innerHTML += `
+                    <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="py-2 border-b border-slate-100 last:border-0 flex items-center justify-between gap-3 group">
+                        <span class="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-blue-700">${escapeHtml(item.title)}</span>
+                        <span class="text-xs text-slate-400 group-hover:text-slate-700 truncate">${escapeHtml(item.subtitle || href)} →</span>
+                    </a>
+                `;
+            });
+        }
+
+        // Viewer
+        function openViewerModal(id) {
+            const item = portfolioItems.find(i => i.id === id);
+            if (!item) return;
+            openRawViewer({
+                badge: SECTION_LABELS[item.section] || 'Portofolio',
+                title: item.title,
+                subtitle: item.subtitle,
+                period: item.period,
+                description: item.description,
+                mediaType: item.mediaType,
+                mediaUrl: item.mediaUrl,
+                externalLink: item.externalLink
+            });
+        }
+
+        function openProfilePhotoLightbox() {
+            openRawViewer({
+                badge: 'Foto Profil',
+                title: aboutData.name,
+                subtitle: aboutData.role,
+                period: aboutData.location,
+                description: aboutData.bio,
+                mediaType: 'photo',
+                mediaUrl: aboutData.avatar,
+                externalLink: ''
+            });
+        }
+
+        function openFeaturedDocument() {
+            if (aboutData.cvUrl) {
+                openRawViewer({
+                    badge: 'Curriculum Vitae',
+                    title: `CV — ${aboutData.name}`,
+                    subtitle: aboutData.role,
+                    period: aboutData.location,
+                    description: aboutData.bio,
+                    mediaType: 'document',
+                    mediaUrl: aboutData.cvUrl,
+                    externalLink: ''
+                });
+            } else {
+                showToast('Belum ada file CV yang diatur.', 'info');
+            }
+        }
+
+        function openRawViewer(data) {
+            const modal = document.getElementById('modal-viewer');
+            document.getElementById('viewer-badge').textContent = data.badge;
+            document.getElementById('viewer-title').textContent = data.title;
+            document.getElementById('viewer-subtitle').textContent = data.subtitle || '';
+            document.getElementById('viewer-subtitle-wrap').style.display = data.subtitle ? 'inline' : 'none';
+            document.getElementById('viewer-period').textContent = data.period || '';
+            document.getElementById('viewer-period-wrap').style.display = data.period ? 'inline' : 'none';
+            document.getElementById('viewer-description').textContent = data.description || '';
+
+            const photoBox = document.getElementById('viewer-photo-container');
+            const docBox = document.getElementById('viewer-doc-container');
+            const iframeWrap = document.getElementById('viewer-iframe-wrapper');
+            const iframe = document.getElementById('viewer-iframe');
+            const fallback = document.getElementById('viewer-doc-fallback');
+            const dlBtn = document.getElementById('viewer-download-btn');
+            const extBtn = document.getElementById('viewer-ext-btn');
+
+            if (data.externalLink) {
+                extBtn.href = data.externalLink;
+                extBtn.classList.remove('hidden');
+            } else {
+                extBtn.classList.add('hidden');
+            }
+
+            if (data.mediaType === 'photo') {
+                photoBox.classList.remove('hidden');
+                docBox.classList.add('hidden');
+                document.getElementById('viewer-image').src = data.mediaUrl;
+                dlBtn.href = data.mediaUrl;
+                dlBtn.setAttribute('download', `${slugify(data.title)}.jpg`);
+                document.getElementById('viewer-action-label').textContent = 'Unduh Foto';
+            } else {
+                photoBox.classList.add('hidden');
+                docBox.classList.remove('hidden');
+                dlBtn.href = data.mediaUrl;
+                dlBtn.removeAttribute('download');
+                document.getElementById('viewer-action-label').textContent = 'Buka di Tab Baru';
+
+                const embeddable = data.mediaUrl.startsWith('data:') || data.mediaUrl.toLowerCase().includes('.pdf');
+                iframeWrap.classList.toggle('hidden', !embeddable);
+                fallback.classList.toggle('hidden', embeddable);
+                iframe.src = embeddable ? data.mediaUrl : '';
+                document.getElementById('viewer-doc-fallback-title').textContent = data.title;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeViewerModal() {
+            const modal = document.getElementById('modal-viewer');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('viewer-iframe').src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Admin MWR
+        function handleAdminButtonClick() {
+            if (isAdminLoggedIn) {
+                scrollToAdminPanel();
+            } else {
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('login-error-msg').classList.add('hidden');
+                updateLockoutUI();
+                const modal = document.getElementById('modal-login');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (!document.getElementById('admin-password-input').disabled) {
+                    setTimeout(() => document.getElementById('admin-password-input').focus(), 80);
+                }
+            }
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('modal-login');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-banner').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('main-header').classList.replace('top-[33px]', 'top-0');
+            document.getElementById('admin-btn-text').classList.add('hidden');
+            cancelEditItem();
+            showToast('Keluar dari mode MWR.', 'info');
+        }
+
+        function scrollToAdminPanel() {
+            document.getElementById('admin-dashboard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function switchAdminTab(tab) {
+            const isSec = tab === 'sections';
+            document.getElementById('admin-tab-sections').classList.toggle('hidden', !isSec);
+            document.getElementById('admin-tab-about').classList.toggle('hidden', isSec);
+            document.getElementById('tab-btn-sections').className = isSec
+                ? 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+                : 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            document.getElementById('tab-btn-about').className = !isSec
+                ? 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+                : 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+
+        function updateFormPlaceholders() {
+            const sec = document.getElementById('item-section').value;
+            const sel = document.getElementById('item-media-type');
+            if (['skills', 'contact', 'accounts', 'experience', 'education'].includes(sec)) sel.value = 'none';
+            else if (['certifications', 'publications'].includes(sec)) sel.value = 'document';
+            else sel.value = 'photo';
+        }
+
+        function handleItemFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 48 * 1024) {
+                showToast('Untuk simpan ke Google Sheets, gunakan file <= 48 KB atau tempel URL.', 'error');
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('item-media-url').value = ev.target.result;
+                if (file.type.includes('pdf')) document.getElementById('item-media-type').value = 'document';
+                else if (file.type.startsWith('image/')) document.getElementById('item-media-type').value = 'photo';
+                const fb = document.getElementById('file-upload-feedback');
+                fb.textContent = `Dimuat: ${file.name}`;
+                fb.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleProfilePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 48 * 1024) {
+                showToast('Untuk simpan ke Google Sheets, gunakan foto <= 48 KB atau URL.', 'error');
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('about-avatar').value = ev.target.result;
+                showToast('Foto dimuat. Klik Simpan Profil.', 'info');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleMainCvUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 48 * 1024) {
+                showToast('Untuk simpan ke Google Sheets, gunakan file <= 48 KB atau URL.', 'error');
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('about-cv-url').value = ev.target.result;
+                showToast('CV dimuat. Klik Simpan Profil.', 'info');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handleSaveSectionItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('item-id').value;
+            const section = document.getElementById('item-section').value;
+            const title = document.getElementById('item-title').value.trim();
+            const subtitle = document.getElementById('item-subtitle').value.trim();
+            const period = document.getElementById('item-period').value.trim();
+            const mediaType = document.getElementById('item-media-type').value;
+            let mediaUrl = document.getElementById('item-media-url').value.trim();
+            const externalLink = document.getElementById('item-external-link').value.trim();
+            const description = document.getElementById('item-description').value.trim();
+
+            if (mediaType !== 'none' && !mediaUrl) {
+                mediaUrl = mediaType === 'photo'
+                    ? `https://placehold.co/800x450/f1f5f9/334155?text=${encodeURIComponent(title)}`
+                    : createCleanDocumentDataUrl(SECTION_LABELS[section], title, `${subtitle} • ${period}`, description);
+            }
+
+            if (id) {
+                const idx = portfolioItems.findIndex(i => i.id === id);
+                if (idx !== -1) portfolioItems[idx] = { id, section, title, subtitle, period, mediaType, mediaUrl, externalLink, description };
+            } else {
+                portfolioItems.unshift({ id: 'item-' + Date.now(), section, title, subtitle, period, mediaType, mediaUrl, externalLink, description });
+            }
+
+            renderAll();
+            cancelEditItem();
+            await saveAllToAppsScript();
+        }
+
+        function editSectionItem(id) {
+            const item = portfolioItems.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('item-section').value = item.section;
+            document.getElementById('item-title').value = item.title;
+            document.getElementById('item-subtitle').value = item.subtitle || '';
+            document.getElementById('item-period').value = item.period || '';
+            document.getElementById('item-media-type').value = item.mediaType || 'none';
+            document.getElementById('item-media-url').value = item.mediaUrl || '';
+            document.getElementById('item-external-link').value = item.externalLink || '';
+            document.getElementById('item-description').value = item.description;
+            document.getElementById('form-item-title').textContent = 'Edit Item';
+            document.getElementById('btn-submit-item').textContent = 'Simpan Perubahan';
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            scrollToAdminPanel();
+        }
+
+        function cancelEditItem() {
+            document.getElementById('portfolio-form').reset();
+            document.getElementById('item-id').value = '';
+            document.getElementById('item-section').value = 'projects';
+            document.getElementById('item-media-type').value = 'photo';
+            document.getElementById('form-item-title').textContent = 'Tambah Item Baru';
+            document.getElementById('btn-submit-item').textContent = 'Simpan Item';
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            document.getElementById('file-upload-feedback').classList.add('hidden');
+        }
+
+        async function deleteSectionItem(id) {
+            portfolioItems = portfolioItems.filter(i => i.id !== id);
+            if (document.getElementById('item-id').value === id) cancelEditItem();
+            renderAll();
+            await saveAllToAppsScript();
+        }
+
+        function renderAdminItemsList() {
+            const list = document.getElementById('admin-items-list');
+            const filter = document.getElementById('admin-filter-section').value;
+            const items = filter === 'all' ? portfolioItems : portfolioItems.filter(i => i.section === filter);
+            list.innerHTML = items.length ? '' : '<p class="text-xs text-slate-400 py-6 text-center">Kosong.</p>';
+
+            items.forEach(item => {
+                const hasMedia = item.mediaType !== 'none' && item.mediaUrl;
+                list.innerHTML += `
+                    <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-blue-700">${SECTION_LABELS[item.section]}</span>
+                            <h4 class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title)}</h4>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.subtitle || item.period || '')}</p>
+                        </div>
+                        <div class="flex items-center gap-1 flex-shrink-0">
+                            ${hasMedia ? `<button onclick="openViewerModal('${item.id}')" class="p-1.5 rounded bg-white border border-slate-200 text-slate-600 hover:text-slate-900 text-xs"><i class="fa-regular fa-eye"></i></button>` : ''}
+                            <button onclick="editSectionItem('${item.id}')" class="p-1.5 rounded bg-white border border-slate-200 text-slate-600 hover:text-slate-900 text-xs"><i class="fa-regular fa-pen-to-square"></i></button>
+                            <button onclick="deleteSectionItem('${item.id}')" class="p-1.5 rounded bg-white border border-slate-200 text-rose-600 hover:bg-rose-50 text-xs"><i class="fa-regular fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function handleSaveAboutProfile(e) {
+            e.preventDefault();
+            aboutData = {
+                brand: document.getElementById('about-brand').value.trim(),
+                name: document.getElementById('about-name').value.trim(),
+                role: document.getElementById('about-role').value.trim(),
+                location: document.getElementById('about-location').value.trim(),
+                bio: document.getElementById('about-bio').value.trim(),
+                avatar: document.getElementById('about-avatar').value.trim(),
+                cvUrl: document.getElementById('about-cv-url').value.trim()
+            };
+            renderAboutSection();
+            await saveAllToAppsScript();
+        }
+
+        function exportDataJSON() {
+            const blob = new Blob([JSON.stringify({ about: aboutData, items: portfolioItems }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `portofolio-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSON diunduh.', 'success');
+        }
+
+        async function importDataJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (data.about && Array.isArray(data.items)) {
+                        aboutData = data.about;
+                        portfolioItems = data.items;
+                        renderAll();
+                        await saveAllToAppsScript();
+                    } else {
+                        showToast('Format JSON tidak sesuai.', 'error');
+                    }
+                } catch {
+                    showToast('Gagal membaca JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        async function resetToDefaultData() {
+            aboutData = { ...defaultAbout };
+            portfolioItems = [...defaultItems];
+            renderAll();
+            cancelEditItem();
+            await saveAllToAppsScript();
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-container');
+            const div = document.createElement('div');
+            const color = type === 'error' ? 'border-rose-500 text-rose-800' : type === 'info' ? 'border-slate-500 text-slate-800' : 'border-emerald-600 text-slate-900';
+            div.className = `px-4 py-2.5 rounded-xl bg-white border border-slate-200 border-l-4 ${color} shadow-lg text-xs font-semibold animate-fade-in`;
+            div.textContent = msg;
+            box.appendChild(div);
+            setTimeout(() => {
+                div.style.opacity = '0';
+                div.style.transition = 'opacity 0.25s';
+                setTimeout(() => div.remove(), 250);
+            }, 2600);
+        }
+
+        function escapeHtml(s) {
+            if (!s) return '';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        function slugify(t) {
+            return String(t).toLowerCase().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeViewerModal();
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>
