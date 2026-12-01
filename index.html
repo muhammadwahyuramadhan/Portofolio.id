@@ -45,7 +45,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span class="font-semibold">Mode Kelola Konten (MWR) Aktif • Sinkron Apps Script</span>
+                <span class="font-semibold">Mode Kelola Konten (MWR) Aktif • Sinkron Apps Script & Drive</span>
             </div>
             <div class="flex items-center gap-2">
                 <button onclick="scrollToAdminPanel()" class="px-2.5 py-1 rounded bg-white text-slate-900 font-semibold hover:bg-slate-100 transition">
@@ -174,7 +174,7 @@
 
                         <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-2.5">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-slate-700">Lampiran</span>
+                                <span class="text-xs font-semibold text-slate-700">Lampiran (Maks 2 MB ke Drive)</span>
                                 <select id="item-media-type" class="text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 text-slate-700">
                                     <option value="none">Tidak ada</option>
                                     <option value="photo" selected>Foto</option>
@@ -196,7 +196,7 @@
                             <textarea id="item-description" rows="3" required placeholder="Jelaskan tanggung jawab, pendekatan teknis, dan hasil yang dicapai..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"></textarea>
                         </div>
 
-                        <button type="submit" id="btn-submit-item" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition">
+                        <button type="submit" id="btn-submit-item" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition disabled:opacity-50 disabled:cursor-not-allowed">
                             Simpan Item
                         </button>
                     </form>
@@ -253,17 +253,19 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Profil (Potret / Pasfoto)</label>
-                            <input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="block w-full text-[11px] text-slate-600 mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Profil (Maks 2 MB ke Drive)</label>
+                            <input type="file" id="about-photo-input" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="block w-full text-[11px] text-slate-600 mb-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:font-semibold file:bg-slate-900 file:text-white cursor-pointer">
                             <input type="text" id="about-avatar" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                            <p id="about-photo-feedback" class="hidden text-[11px] font-medium text-emerald-700 mt-1"></p>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Dokumen CV (PDF / URL)</label>
-                            <input type="file" accept=".pdf,application/pdf" onchange="handleMainCvUpload(event)" class="block w-full text-[11px] text-slate-600 mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Dokumen CV PDF (Maks 2 MB ke Drive)</label>
+                            <input type="file" id="about-cv-input" accept=".pdf,application/pdf" onchange="handleMainCvUpload(event)" class="block w-full text-[11px] text-slate-600 mb-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:font-semibold file:bg-slate-900 file:text-white cursor-pointer">
                             <input type="text" id="about-cv-url" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs">
+                            <p id="about-cv-feedback" class="hidden text-[11px] font-medium text-emerald-700 mt-1"></p>
                         </div>
                     </div>
-                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                    <button type="submit" id="btn-submit-about" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
                         Simpan Profil
                     </button>
                 </form>
@@ -514,6 +516,7 @@
 
         const MAX_LOGIN_ATTEMPTS = 3;
         const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 menit
+        const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB (langsung diunggah ke Google Drive)
 
         // Fallback kredensial sesuai sheet "akun admin" (baris 5: admin151 Non-Aktif, baris 6: wahyu151 Aktif)
         const DEFAULT_ADMIN_ACCOUNTS = [
@@ -822,6 +825,101 @@
             }
         }
 
+        // ==================== UPLOAD FILE MAKS 2 MB KE GOOGLE DRIVE ====================
+        async function uploadFileToDrive(dataUrl, fileName, mimeType) {
+            if (!GAS_WEB_APP_URL) return dataUrl;
+            const base64Only = String(dataUrl).replace(/^data:[^;]+;base64,/, '');
+            const res = await fetch(GAS_WEB_APP_URL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'uploadFile',
+                    base64: base64Only,
+                    fileName: fileName || ('upload-' + Date.now()),
+                    mimeType: mimeType || 'application/octet-stream'
+                })
+            });
+            const text = await res.text();
+            let parsed = null;
+            try {
+                parsed = JSON.parse(text);
+            } catch {
+                throw new Error('Respons server tidak valid saat upload ke Drive.');
+            }
+            if (!parsed || !parsed.ok || !parsed.url) {
+                throw new Error(parsed?.message || parsed?.error || 'Gagal mengunggah ke Google Drive.');
+            }
+            return parsed.url;
+        }
+
+        function setUploadBusyState(isBusy, submitBtnId) {
+            const btn = submitBtnId ? document.getElementById(submitBtnId) : null;
+            if (btn) btn.disabled = isBusy;
+        }
+
+        async function processSelectedFile(file, targetInputId, feedbackId, autoSetMediaType, submitBtnId) {
+            if (!file) return;
+            if (file.size > MAX_UPLOAD_BYTES) {
+                showToast('Ukuran file maksimal 2 MB.', 'error');
+                return;
+            }
+
+            const feedbackEl = feedbackId ? document.getElementById(feedbackId) : null;
+            if (feedbackEl) {
+                feedbackEl.textContent = `Mengunggah ${file.name} ke Google Drive...`;
+                feedbackEl.classList.remove('hidden');
+            }
+
+            setUploadBusyState(true, submitBtnId);
+
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                const dataUrl = ev.target.result;
+                if (autoSetMediaType) {
+                    const mediaSel = document.getElementById('item-media-type');
+                    if (file.type.includes('pdf')) mediaSel.value = 'document';
+                    else if (file.type.startsWith('image/')) mediaSel.value = 'photo';
+                }
+
+                try {
+                    showToast('Mengunggah file ke Google Drive...', 'info');
+                    const driveUrl = await uploadFileToDrive(dataUrl, file.name, file.type);
+                    document.getElementById(targetInputId).value = driveUrl;
+                    if (feedbackEl) feedbackEl.textContent = `Tersimpan di Drive: ${file.name}`;
+                    showToast('File berhasil tersimpan di Google Drive.', 'success');
+                } catch (err) {
+                    showToast(err.message || 'Gagal upload ke Drive.', 'error');
+                    if (feedbackEl) feedbackEl.classList.add('hidden');
+                } finally {
+                    setUploadBusyState(false, submitBtnId);
+                }
+            };
+            reader.onerror = () => {
+                setUploadBusyState(false, submitBtnId);
+                showToast('Gagal membaca file dari perangkat.', 'error');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleItemFileUpload(e) {
+            const file = e.target.files[0];
+            processSelectedFile(file, 'item-media-url', 'file-upload-feedback', true, 'btn-submit-item');
+            e.target.value = '';
+        }
+
+        function handleProfilePhotoUpload(e) {
+            const file = e.target.files[0];
+            processSelectedFile(file, 'about-avatar', 'about-photo-feedback', false, 'btn-submit-about');
+            e.target.value = '';
+        }
+
+        function handleMainCvUpload(e) {
+            const file = e.target.files[0];
+            processSelectedFile(file, 'about-cv-url', 'about-cv-feedback', false, 'btn-submit-about');
+            e.target.value = '';
+        }
+
         // ==================== LOGIN & RATE LIMIT (3x GAGAL -> TUNGGU 5 MENIT) ====================
         function getAuthState() {
             try {
@@ -916,7 +1014,6 @@
             updateLockoutUI();
             if (getAuthState().lockedUntil > Date.now()) return;
 
-            // Pastikan kredensial sheet "akun admin" sudah ditarik jika sempat kosong
             if (!adminAccounts || adminAccounts.length === 0) {
                 await syncFromAppsScript(false);
             }
@@ -1279,7 +1376,9 @@
                 dlBtn.removeAttribute('download');
                 document.getElementById('viewer-action-label').textContent = 'Buka di Tab Baru';
 
-                const embeddable = data.mediaUrl.startsWith('data:') || data.mediaUrl.toLowerCase().includes('.pdf');
+                const embeddable = data.mediaUrl.startsWith('data:')
+                    || data.mediaUrl.toLowerCase().includes('.pdf')
+                    || data.mediaUrl.includes('drive.google.com/file/d/');
                 iframeWrap.classList.toggle('hidden', !embeddable);
                 fallback.classList.toggle('hidden', embeddable);
                 iframe.src = embeddable ? data.mediaUrl : '';
@@ -1354,58 +1453,6 @@
             if (['skills', 'contact', 'accounts', 'experience', 'education'].includes(sec)) sel.value = 'none';
             else if (['certifications', 'publications'].includes(sec)) sel.value = 'document';
             else sel.value = 'photo';
-        }
-
-        function handleItemFileUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (file.size > 48 * 1024) {
-                showToast('Untuk simpan ke Google Sheets, gunakan file <= 48 KB atau tempel URL.', 'error');
-                e.target.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = ev => {
-                document.getElementById('item-media-url').value = ev.target.result;
-                if (file.type.includes('pdf')) document.getElementById('item-media-type').value = 'document';
-                else if (file.type.startsWith('image/')) document.getElementById('item-media-type').value = 'photo';
-                const fb = document.getElementById('file-upload-feedback');
-                fb.textContent = `Dimuat: ${file.name}`;
-                fb.classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleProfilePhotoUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (file.size > 48 * 1024) {
-                showToast('Untuk simpan ke Google Sheets, gunakan foto <= 48 KB atau URL.', 'error');
-                e.target.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = ev => {
-                document.getElementById('about-avatar').value = ev.target.result;
-                showToast('Foto dimuat. Klik Simpan Profil.', 'info');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleMainCvUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (file.size > 48 * 1024) {
-                showToast('Untuk simpan ke Google Sheets, gunakan file <= 48 KB atau URL.', 'error');
-                e.target.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = ev => {
-                document.getElementById('about-cv-url').value = ev.target.result;
-                showToast('CV dimuat. Klik Simpan Profil.', 'info');
-            };
-            reader.readAsDataURL(file);
         }
 
         async function handleSaveSectionItem(e) {
