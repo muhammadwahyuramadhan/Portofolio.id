@@ -516,9 +516,8 @@
 
         const MAX_LOGIN_ATTEMPTS = 3;
         const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 menit
-        const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB (langsung diunggah ke Google Drive)
+        const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB
 
-        // Fallback kredensial sesuai sheet "akun admin" (baris 5: admin151 Non-Aktif, baris 6: wahyu151 Aktif)
         const DEFAULT_ADMIN_ACCOUNTS = [
             { sandi: 'admin151', status: 'Non-Aktif' },
             { sandi: 'wahyu151', status: 'Aktif' }
@@ -761,9 +760,7 @@
                 localStorage.setItem(STORAGE_KEY_ABOUT, JSON.stringify(aboutData));
                 localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(portfolioItems));
                 localStorage.setItem(STORAGE_KEY_ACCOUNTS, JSON.stringify(adminAccounts));
-            } catch {
-                // Abaikan jika kuota lokal penuh
-            }
+            } catch {}
         }
 
         async function syncFromAppsScript(showFeedback = false) {
@@ -825,8 +822,8 @@
             }
         }
 
-        // ==================== UPLOAD FILE MAKS 2 MB KE GOOGLE DRIVE (OPTIMIZED) ====================
-        function compressImageFileIfNeeded(file, maxDim = 1440, quality = 0.82) {
+        // ==================== UPLOAD FILE MAKS 2 MB KE GOOGLE DRIVE (FAST) ====================
+        function compressImageFileFast(file, maxDim = 1280, quality = 0.78) {
             return new Promise((resolve, reject) => {
                 if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') {
                     const reader = new FileReader();
@@ -858,12 +855,11 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    const outMime = 'image/jpeg';
-                    const compressedDataUrl = canvas.toDataURL(outMime, quality);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
                     const baseName = file.name.replace(/\.[^/.]+$/, '');
                     resolve({
                         dataUrl: compressedDataUrl,
-                        mimeType: outMime,
+                        mimeType: 'image/jpeg',
                         fileName: `${baseName}.jpg`
                     });
                 };
@@ -894,6 +890,7 @@
                     mimeType: mimeType || 'application/octet-stream'
                 })
             });
+
             const text = await res.text();
             let parsed = null;
             try {
@@ -901,8 +898,13 @@
             } catch {
                 throw new Error('Respons server tidak valid saat upload ke Drive.');
             }
+
             if (!parsed || !parsed.ok || !parsed.url) {
-                throw new Error(parsed?.message || parsed?.error || 'Gagal mengunggah ke Google Drive.');
+                const msg = parsed?.message || parsed?.error || 'Gagal mengunggah ke Google Drive.';
+                if (msg.indexOf('Action tidak dikenali') !== -1) {
+                    throw new Error('Web App Apps Script belum di-deploy versi terbaru (Action tidak dikenali: uploadFile).');
+                }
+                throw new Error(msg);
             }
             return parsed.url;
         }
@@ -934,7 +936,7 @@
                     else if (file.type.startsWith('image/')) mediaSel.value = 'photo';
                 }
 
-                const prepared = await compressImageFileIfNeeded(file);
+                const prepared = await compressImageFileFast(file);
                 const driveUrl = await uploadFileToDrive(prepared.dataUrl, prepared.fileName, prepared.mimeType);
 
                 document.getElementById(targetInputId).value = driveUrl;
@@ -1660,7 +1662,7 @@
                 div.style.opacity = '0';
                 div.style.transition = 'opacity 0.25s';
                 setTimeout(() => div.remove(), 250);
-            }, 2600);
+            }, 3400);
         }
 
         function escapeHtml(s) {
