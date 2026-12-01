@@ -825,7 +825,61 @@
             }
         }
 
-        // ==================== UPLOAD FILE MAKS 2 MB KE GOOGLE DRIVE ====================
+        // ==================== UPLOAD FILE MAKS 2 MB KE GOOGLE DRIVE (OPTIMIZED) ====================
+        function compressImageFileIfNeeded(file, maxDim = 1440, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') {
+                    const reader = new FileReader();
+                    reader.onload = ev => resolve({ dataUrl: ev.target.result, mimeType: file.type, fileName: file.name });
+                    reader.onerror = () => reject(new Error('Gagal membaca file.'));
+                    reader.readAsDataURL(file);
+                    return;
+                }
+
+                const img = new Image();
+                const objectUrl = URL.createObjectURL(file);
+
+                img.onload = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        if (width >= height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const outMime = 'image/jpeg';
+                    const compressedDataUrl = canvas.toDataURL(outMime, quality);
+                    const baseName = file.name.replace(/\.[^/.]+$/, '');
+                    resolve({
+                        dataUrl: compressedDataUrl,
+                        mimeType: outMime,
+                        fileName: `${baseName}.jpg`
+                    });
+                };
+
+                img.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    const reader = new FileReader();
+                    reader.onload = ev => resolve({ dataUrl: ev.target.result, mimeType: file.type, fileName: file.name });
+                    reader.onerror = () => reject(new Error('Gagal memproses gambar.'));
+                    reader.readAsDataURL(file);
+                };
+
+                img.src = objectUrl;
+            });
+        }
+
         async function uploadFileToDrive(dataUrl, fileName, mimeType) {
             if (!GAS_WEB_APP_URL) return dataUrl;
             const base64Only = String(dataUrl).replace(/^data:[^;]+;base64,/, '');
@@ -867,39 +921,31 @@
 
             const feedbackEl = feedbackId ? document.getElementById(feedbackId) : null;
             if (feedbackEl) {
-                feedbackEl.textContent = `Mengunggah ${file.name} ke Google Drive...`;
+                feedbackEl.textContent = `Mengunggah ${file.name}...`;
                 feedbackEl.classList.remove('hidden');
             }
 
             setUploadBusyState(true, submitBtnId);
 
-            const reader = new FileReader();
-            reader.onload = async ev => {
-                const dataUrl = ev.target.result;
+            try {
                 if (autoSetMediaType) {
                     const mediaSel = document.getElementById('item-media-type');
                     if (file.type.includes('pdf')) mediaSel.value = 'document';
                     else if (file.type.startsWith('image/')) mediaSel.value = 'photo';
                 }
 
-                try {
-                    showToast('Mengunggah file ke Google Drive...', 'info');
-                    const driveUrl = await uploadFileToDrive(dataUrl, file.name, file.type);
-                    document.getElementById(targetInputId).value = driveUrl;
-                    if (feedbackEl) feedbackEl.textContent = `Tersimpan di Drive: ${file.name}`;
-                    showToast('File berhasil tersimpan di Google Drive.', 'success');
-                } catch (err) {
-                    showToast(err.message || 'Gagal upload ke Drive.', 'error');
-                    if (feedbackEl) feedbackEl.classList.add('hidden');
-                } finally {
-                    setUploadBusyState(false, submitBtnId);
-                }
-            };
-            reader.onerror = () => {
+                const prepared = await compressImageFileIfNeeded(file);
+                const driveUrl = await uploadFileToDrive(prepared.dataUrl, prepared.fileName, prepared.mimeType);
+
+                document.getElementById(targetInputId).value = driveUrl;
+                if (feedbackEl) feedbackEl.textContent = `Tersimpan di Drive: ${prepared.fileName}`;
+                showToast('Berkas berhasil diunggah ke Google Drive.', 'success');
+            } catch (err) {
+                showToast(err.message || 'Gagal upload ke Drive.', 'error');
+                if (feedbackEl) feedbackEl.classList.add('hidden');
+            } finally {
                 setUploadBusyState(false, submitBtnId);
-                showToast('Gagal membaca file dari perangkat.', 'error');
-            };
-            reader.readAsDataURL(file);
+            }
         }
 
         function handleItemFileUpload(e) {
